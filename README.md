@@ -50,10 +50,8 @@ console.log(test('https://the-node-forge.dev', 'url')); // true
 
 // Explain a raw regex
 console.log(explain(/^\d{5}$/));
-// => This pattern includes:
-//    - Starts with
+// => This pattern:
 //    - exactly five digits
-//    - Ends with
 ```
 
 ---

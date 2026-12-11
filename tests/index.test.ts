@@ -29,6 +29,17 @@ describe('regex-simplifier', () => {
     it('works with a raw regex', () => {
       expect(test('123-456', /^\d{3}-\d{3}$/)).toBe(true);
     });
+
+    it('gives the same answer every time for global/sticky regexes', () => {
+      const re = /^\d+$/g;
+      expect(test('123', re)).toBe(true);
+      expect(test('123', re)).toBe(true);
+      expect(test('123', re)).toBe(true);
+    });
+
+    it('throws a clear error for an unknown pattern name', () => {
+      expect(() => test('x', 'nope')).toThrow('Unknown pattern name');
+    });
   });
 
   /* explain() ----------------------------------------------------- */
@@ -44,6 +55,43 @@ describe('regex-simplifier', () => {
       expect(out).toMatch(/literal "hello"/i);
       expect(out).toMatch(/whitespace/i);
       expect(out).toMatch(/word characters?/i);
+    });
+
+    it('describes character classes', () => {
+      const out = explain(/^[a-z0-9_]+$/i);
+      expect(out).toMatch(/entire/);
+      expect(out).toMatch(
+        /one or more characters from \[lowercase letters, digits, "_"\]/,
+      );
+      expect(out).toMatch(/case-insensitive/);
+      expect(out).not.toMatch(/literal "\["/);
+    });
+
+    it('describes groups and alternation', () => {
+      const out = explain(/(foo|bar)\d{2,}/);
+      expect(out).toMatch(/a group containing/);
+      expect(out).toMatch(/option 1:/);
+      expect(out).toMatch(/literal "foo"/);
+      expect(out).toMatch(/literal "bar"/);
+      expect(out).toMatch(/at least 2 digits/);
+    });
+
+    it('applies quantifiers to a single literal only', () => {
+      const out = explain(/colou?r/);
+      expect(out).toMatch(/literal "colo"/);
+      expect(out).toMatch(/optional "u"/);
+      expect(out).toMatch(/literal "r"/);
+    });
+
+    it('describes escaped literals, backreferences and lazy quantifiers', () => {
+      expect(explain(/^\w+@\w+\.com$/)).toMatch(/literal "@"/);
+      expect(explain(/^\w+@\w+\.com$/)).toMatch(/literal "\.com"/);
+      expect(explain(/(\d)\1/)).toMatch(/a repeat of group 1/);
+      expect(explain(/a.*?b/)).toMatch(/as few as possible/);
+    });
+
+    it('accepts "/pattern/flags" strings', () => {
+      expect(explain('/^abc$/i')).toMatch(/case-insensitive/);
     });
   });
 
