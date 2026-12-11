@@ -19,7 +19,7 @@ const compat = new FlatCompat({
 
 export default [
   {
-    ignores: ['docs/**'],
+    ignores: ['docs/**', 'dist/**', 'coverage/**'],
   },
   ...fixupConfigRules(
     compat.extends(
@@ -75,7 +75,8 @@ export default [
           'newlines-between': 'always',
         },
       ],
-      'no-unused-vars': ['warn'],
+      'no-unused-vars': 'off', // the TS-aware rule below handles this (base rule misfires on interface params)
+      '@typescript-eslint/no-unused-vars': ['warn'],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'prefer-template': 'warn',
       'prefer-destructuring': [
@@ -95,5 +96,10 @@ export default [
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-explicit-any': 'warn',
     },
+  },
+  {
+    // Test fixtures are full of literal numbers; naming them adds noise.
+    files: ['tests/**'],
+    rules: { 'no-magic-numbers': 'off' },
   },
 ];

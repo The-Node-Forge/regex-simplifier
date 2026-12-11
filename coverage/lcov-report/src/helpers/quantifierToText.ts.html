@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">33.33% </span>
+                <span class="strong">77.77% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>6/18</span>
+                <span class='fraction'>14/18</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">11.11% </span>
+                <span class="strong">66.66% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>2/18</span>
+                <span class='fraction'>12/18</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">28.57% </span>
+                <span class="strong">71.42% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>4/14</span>
+                <span class='fraction'>10/14</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line medium'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -95,22 +95,22 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -125,18 +125,18 @@
   const FIVE = 5;
 &nbsp;
   if (kind === '+') return `one or more${suffix}`;
-<span class="cstat-no" title="statement not covered" >  <span class="missing-if-branch" title="if path not taken" >I</span>if (kind === '*') <span class="cstat-no" title="statement not covered" >return `zero or more${suffix}`;</span></span>
-<span class="cstat-no" title="statement not covered" >  <span class="missing-if-branch" title="if path not taken" >I</span>if (kind === '?') <span class="cstat-no" title="statement not covered" >return `optional${suffix}`;</span></span>
+  if (kind === '*') return `zero or more${suffix}`;
+  if (kind === '?') return `optional${suffix}`;
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  <span class="missing-if-branch" title="if path not taken" >I</span>if (kind === 'Range' &amp;&amp; from === to &amp;&amp; from !== undefined) {</span>
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (kind === 'Range' &amp;&amp; from === to &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >from !== undefined)</span> {
     const word = <span class="cstat-no" title="statement not covered" >from === FIVE ? 'five' : String(from);</span>
 <span class="cstat-no" title="statement not covered" >    return `exactly ${word}${suffix}`;</span>
   }
-<span class="cstat-no" title="statement not covered" >  <span class="missing-if-branch" title="if path not taken" >I</span>if (kind === 'Range' &amp;&amp; from !== undefined &amp;&amp; to !== undefined) {</span>
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (kind === 'Range' &amp;&amp; from !== undefined &amp;&amp; to !== undefined) {
 <span class="cstat-no" title="statement not covered" >    return `between ${from} and ${to}${suffix}`;</span>
   }
-<span class="cstat-no" title="statement not covered" >  <span class="missing-if-branch" title="if path not taken" >I</span>if (kind === 'Range' &amp;&amp; from !== undefined) {</span>
-<span class="cstat-no" title="statement not covered" >    return `at least ${from}${suffix}`;</span>
+  if (kind === 'Range' &amp;&amp; from !== undefined) {
+    return `at least ${from}${suffix}`;
   }
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  return '';</span>
@@ -148,7 +148,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-11T14:28:04.862Z
+                at 2026-12-11T18:01:39.399Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
